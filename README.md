@@ -31,7 +31,7 @@ Full-stack automated code review, static analysis, AST complexity metrics, and d
 cd backend
 mvn spring-boot:run
 ```
-Runs at `http://localhost:8080` (Swagger UI at `http://localhost:8080/swagger-ui.html`). Works zero-config with H2 in-memory DB, or configure `DATABASE_URL`, `DB_USERNAME`, `DB_PASSWORD` for PostgreSQL.
+Runs at `http://localhost:8080` (Swagger UI at `http://localhost:8080/swagger-ui.html`). Works zero-config with H2 in-memory DB, or set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` for PostgreSQL.
 
 ### 2. Frontend
 ```bash
@@ -40,3 +40,8 @@ npm install
 npm run dev
 ```
 Runs at `http://localhost:5173`.
+
+## Cloud Deployment
+
+- **Backend (Render)**: Connect this repo via **Blueprint** (`render.yaml`) or create a **Web Service** with **Root Directory** = `backend` and **Runtime** = `Docker` (`backend/Dockerfile`). Health check path: `/health`.
+- **Frontend (Vercel)**: Import this repo in Vercel with **Root Directory** = `frontend` and add environment variable `VITE_API_URL=https://<your-render-backend>.onrender.com`.
