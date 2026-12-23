@@ -1,0 +1,21 @@
+# Java / Maven
+target/
+*.jar
+.mvn/
+
+# Node / React
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment & IDE
+.env
+.env.local
+.env.*.local
+*.iml
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

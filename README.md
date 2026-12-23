@@ -1,0 +1,42 @@
+# AI Code Review Assistant
+
+Full-stack automated code review, static analysis, AST complexity metrics, and documentation generator built with **Spring Boot 3 (Java 21)**, **JavaParser AST**, **OpenPDF**, **React**, **Tailwind CSS**, **Monaco Editor**, and **Chart.js**.
+
+## Key Features
+
+- **JWT Authentication & Profiles**: Register, Login, Profile Update, Password Reset, and one-click Demo Login (`demo@codereview.dev` / `password123`).
+- **Flexible Code Submission**:
+  - Live **Monaco Editor** for Java, Python, JavaScript, and TypeScript snippets + one-click sample loader.
+  - Drag-and-drop multi-file uploader and **`.zip` project archive extractor** (automatically skips binaries, `target/`, `build/`, `node_modules/`).
+- **Stage 2 Static Analysis & AST Complexity Engine**:
+  - Evaluates Checkstyle, PMD, SpotBugs, and **JavaParser AST** rules (SQL injection, hardcoded secrets, empty catch blocks, NPE risks, deep nesting, long methods).
+  - Computes **Class Count**, **Method Count**, **Cyclomatic Complexity**, **Lines of Code (LOC)**, **Average Method Length**, and **Maintainability Index**.
+- **Stage 3 AI Review & Documentation Engine**:
+  - Optional OpenAI integration (`OPENAI_API_KEY`) with intelligent AST-guided built-in fallback.
+  - Produces Quality Score (0–100), executive summary, refactored code, JUnit 5 test suggestions, Javadoc/class documentation, and README summary.
+- **Interactive Analytics & Report Exports**:
+  - **Chart.js** Quality Score doughnut, Severity Distribution, and Analyzer Breakdown charts.
+  - Filterable findings list, searchable Review History, Dark/Light theme toggle, and downloadable **PDF** (OpenPDF), **Markdown (`.md`)**, and **HTML (`.html`)** reports.
+- **Swagger OpenAPI 3 Documentation**: Available at `/swagger-ui.html`.
+
+## Tech Stack
+
+- **Backend**: Java 21, Spring Boot 3.4.5, Spring Security + JWT (`jjwt`), Spring Data JPA (H2 / PostgreSQL), JavaParser 3.26.4, OpenPDF 2.0.3, SpringDoc OpenAPI, Dockerfile
+- **Frontend**: React 18, Vite, Tailwind CSS, Monaco Editor, Chart.js, Axios, React Router, Lucide Icons
+
+## Local Setup
+
+### 1. Backend
+```bash
+cd backend
+mvn spring-boot:run
+```
+Runs at `http://localhost:8080` (Swagger UI at `http://localhost:8080/swagger-ui.html`). Works zero-config with H2 in-memory DB, or configure `DATABASE_URL`, `DB_USERNAME`, `DB_PASSWORD` for PostgreSQL.
+
+### 2. Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Runs at `http://localhost:5173`.
