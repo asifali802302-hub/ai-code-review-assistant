@@ -2,6 +2,13 @@
 
 Full-stack automated code review, static analysis, AST complexity metrics, and documentation generator built with **Spring Boot 3 (Java 21)**, **JavaParser AST**, **OpenPDF**, **React**, **Tailwind CSS**, **Monaco Editor**, and **Chart.js**.
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://ai-code-review-assistant-frontend-one.vercel.app
+- **Backend API (Render):** https://ai-code-review-backend-fqhl.onrender.com
+- **Swagger UI:** https://ai-code-review-backend-fqhl.onrender.com/swagger-ui.html
+- **Demo Account:** `demo@codereview.dev` / `password123`
+
 ## Key Features
 
 - **JWT Authentication & Profiles**: Register, Login, Profile Update, Password Reset, and one-click Demo Login (`demo@codereview.dev` / `password123`).
