@@ -9,6 +9,23 @@ Full-stack automated code review, static analysis, AST complexity metrics, and d
 - **Swagger UI:** https://ai-code-review-backend-fqhl.onrender.com/swagger-ui.html
 - **Demo Account:** `demo@codereview.dev` / `password123`
 
+## Screenshots
+
+### Authentication & Landing Workspace
+![Login Page](docs/screenshots/01-login-page.png)
+
+### Code Submission Workspace (Monaco Editor & Review History)
+![Code Editor Workspace](docs/screenshots/02-workspace-editor.png)
+
+### Quality Analytics, Complexity Metrics & Findings
+![Analytics & Findings](docs/screenshots/03-analytics-findings.png)
+
+### AI-Recommended Refactored Code
+![Refactored Code](docs/screenshots/04-refactored-code.png)
+
+### Swagger OpenAPI 3 Documentation
+![Swagger API Docs](docs/screenshots/05-swagger-api.png)
+
 ## Key Features
 
 - **JWT Authentication & Profiles**: Register, Login, Profile Update, Password Reset, and one-click Demo Login (`demo@codereview.dev` / `password123`).
