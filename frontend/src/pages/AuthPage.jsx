@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Code2, ShieldCheck, Sparkles, Cpu, ArrowRight, KeyRound, UserPlus, LogIn } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import { authApi } from '../services/api';
+import { authApi, warmUpBackend } from '../services/api';
 
 export default function AuthPage() {
   const { login, register } = useAuth();
@@ -12,6 +12,10 @@ export default function AuthPage() {
   const [password, setPassword] = useState('');
   const [bio, setBio] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    warmUpBackend();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

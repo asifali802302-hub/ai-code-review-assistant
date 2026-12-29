@@ -4,8 +4,12 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 const api = axios.create({
   baseURL: API_BASE,
-  timeout: 45000,
+  timeout: 90000,
 });
+
+export const warmUpBackend = () => {
+  api.get('/health').catch(() => {});
+};
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('cr_token');
